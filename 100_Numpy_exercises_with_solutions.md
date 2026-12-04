@@ -1063,6 +1063,11 @@ print(S)
 
 
 ```python
+# The boundary here is the axes argument: axes=([0, 2], [0, 1])
+# This tells NumPy to sum over axis 0 for both A and V, 
+# and to contract axis 2 of A with axis 1 of V.
+R = np.tensordot(A, V, axes=([0, 2], [0, 1]))
+print(R)
 # Author: Stefan van der Walt
 
 p, n = 10, 20

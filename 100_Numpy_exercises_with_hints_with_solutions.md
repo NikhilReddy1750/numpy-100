@@ -1060,9 +1060,16 @@ S[2,3] = 42
 print(S)
 ```
 #### 86. Consider a set of p matrices with shape (n,n) and a set of p vectors with shape (n,1). How to compute the sum of of the p matrix products at once? (result has shape (n,1)) (★★★)
-`hint: np.tensordot`
+`hint: np.tensordot
+
+np.tensordot allows summing over multiple axes. You need to sum over the 'p' axis (axis 0) and align the matrix columns (axis 2 of A) with the vector rows (axis 1 of V).`
 
 ```python
+# The boundary here is the axes argument: axes=([0, 2], [0, 1])
+# This tells NumPy to sum over axis 0 for both A and V, 
+# and to contract axis 2 of A with axis 1 of V.
+R = np.tensordot(A, V, axes=([0, 2], [0, 1]))
+print(R)
 # Author: Stefan van der Walt
 
 p, n = 10, 20
