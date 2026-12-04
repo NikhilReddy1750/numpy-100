@@ -1,0 +1,12 @@
+Python: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
+NumPy: 2.5.5
+
+Expected Result (Manual):
+[[101.]
+ [131.]]
+
+Actual Result (Tensordot):
+[[101]
+ [131]]
+
+Boundary explanation: We must sum over axis 0 for both arrays, and align axis 2 of A with axis 1 of V.
