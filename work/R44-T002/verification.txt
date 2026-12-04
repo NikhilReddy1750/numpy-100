@@ -1,10 +1,14 @@
 Python: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
 NumPy: 2.5.5
 
-Expected (Manual Loop):
-[2.47231686 1.6719416  2.12073438]
+Expected (Manual):
+[[2.47231686]
+ [1.6719416 ]
+ [2.12073438]]
 
 Actual (Tensordot):
-[2.47231686 1.6719416  2.12073438]
+[[2.47231686]
+ [1.6719416 ]
+ [2.12073438]]
 
-Boundary: axes=([0, 2], [0, 1]) sums over the p matrices (axis 0) and contracts A's columns with B's rows.
+Boundary: axes=([0, 2], [0, 1]) sums over the p matrices and contracts A's columns with V's rows.
