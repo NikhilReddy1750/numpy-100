@@ -86,11 +86,15 @@ nz = np.nonzero([1,2,0,0,4,0])
 print(nz)
 ```
 #### 11. Create a 3x3 identity matrix (★☆☆)
-`hint: np.eye`
+`hint: np.eye
+
+np.eye(3) creates an identity matrix with 1s on the diagonal and 0s elsewhere.`
 
 ```python
 Z = np.eye(3)
 print(Z)
+
+# Explanation: np.ones((3,3)) is NOT an identity matrix. It has a sum of 9 instead of 3, and all its off-diagonal elements are 1. The identity matrix must have exactly 3 ones on the diagonal and zeros everywhere else.
 ```
 #### 12. Create a 3x3x3 array with random values (★☆☆)
 `hint: np.random.random`
