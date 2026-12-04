@@ -221,6 +221,8 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 86. Consider a set of p matrices with shape (n,n) and a set of p vectors with shape (n,1). How to compute the sum of of the p matrix products at once? (result has shape (n,1)) (★★★)
 `hint: np.tensordot
 
+np.tensordot allows summing over multiple axes. You need to sum over the 'p' matrices (axis 0) and align the matrix columns (axis 2 of A) with the vector rows (axis 1 of B).
+
 np.tensordot allows summing over multiple axes. You need to sum over the 'p' axis (axis 0) and align the matrix columns (axis 2 of A) with the vector rows (axis 1 of V).`
 #### 87. Consider a 16x16 array, how to get the block-sum (block size is 4x4)? (★★★)
 `hint: np.add.reduceat, from numpy.lib.stride_tricks import sliding_window_view (np>=1.20.0)`
