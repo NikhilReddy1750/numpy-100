@@ -223,6 +223,8 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 
 np.tensordot allows summing over multiple axes. You need to sum over the 'p' matrices (axis 0) and align the matrix columns (axis 2 of A) with the vector rows (axis 1 of V).
 
+np.tensordot allows summing over multiple axes. You need to sum over the 'p' matrices (axis 0) and align the matrix columns (axis 2 of A) with the vector rows (axis 1 of V).
+
 np.tensordot allows summing over multiple axes. You need to sum over the 'p' matrices (axis 0) and align the matrix columns (axis 2 of A) with the vector rows (axis 1 of B).
 
 np.tensordot allows summing over multiple axes. You need to sum over the 'p' axis (axis 0) and align the matrix columns (axis 2 of A) with the vector rows (axis 1 of V).`
