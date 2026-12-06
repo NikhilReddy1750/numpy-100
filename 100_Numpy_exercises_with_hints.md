@@ -219,7 +219,11 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 85. Create a 2D array subclass such that Z[i,j] == Z[j,i] (★★★)
 `hint: class method`
 #### 86. Consider a set of p matrices with shape (n,n) and a set of p vectors with shape (n,1). How to compute the sum of of the p matrix products at once? (result has shape (n,1)) (★★★)
-`hint: np.tensordot`
+`hint: np.tensordot
+
+np.tensordot(M, V, axes=[[0, 2], [0, 1]]) pairs axis 0 of M with axis 0 of V and axis 2 of M with axis 1 of V, then sums over both pairs.
+It works when axis 0 of M and V have the same length p, and axis 2 of M equals axis 1 of V.
+Smallest case: M = [eye(2), eye(2)] and V = [[[1],[2]],[[3],[4]]] give [[4],[6]] with shape (2, 1).`
 #### 87. Consider a 16x16 array, how to get the block-sum (block size is 4x4)? (★★★)
 `hint: np.add.reduceat, from numpy.lib.stride_tricks import sliding_window_view (np>=1.20.0)`
 #### 88. How to implement the Game of Life using numpy arrays? (★★★)

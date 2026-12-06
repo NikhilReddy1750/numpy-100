@@ -1,0 +1,22 @@
+R44-T002 verification: NumPy exercise 86 (np.tensordot)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a86
+
+Inputs (boundary example, taken from the a86 code):
+M2 = [eye(2), eye(2)], shape (2, 2, 2)
+V2 = [[[1],[2]],[[3],[4]]], shape (2, 2, 1)
+
+Check            expected         actual
+S2               [[4.] [6.]]      [[4.0], [6.0]]
+S2 shape         (2, 1)           (2, 1)
+S (p=10, n=20)   200.0 each       min 200.0, max 200.0
+
+Why: for each p, eye(2) @ V2[p] = V2[p], so the sum over p is
+[[1],[2]] + [[3],[4]] = [[4],[6]].
+Precondition: axis 0 of M and V have the same length p, and axis 2 of M
+equals axis 1 of V. Those are the paired axes tensordot sums over.
+
+Mutants:
+mutant 'sum over axis 0 only (wrong shape)': rejected, S2 shape (2, 2, 2, 1), S2 = [[[[4.0], [6.0]], [[0.0], [0.0]]], [[[0.0], [0.0]], [[4.0], [6.0]]]]
+mutant 'all-ones matrices instead of identities (wrong values)': rejected, S2 shape (2, 1), S2 = [[10.0], [10.0]]

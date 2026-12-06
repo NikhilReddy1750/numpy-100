@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/nikhil/numpy-100/work/R44-T002/check.py", line 144, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikhil/numpy-100/work/R44-T002/check.py", line 95, in main
+    verify(result)  # an AssertionError here ends the script with a non-zero code
+    ~~~~~~^^^^^^^^
+  File "/Users/nikhil/numpy-100/work/R44-T002/check.py", line 81, in verify
+    np.testing.assert_array_equal(r["S2"].shape, (2, 1))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 847, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+(shapes (4,), (2,) mismatch)
+ ACTUAL: array([2, 2, 2, 1])
+ DESIRED: array([2, 1])
+exit code: 1

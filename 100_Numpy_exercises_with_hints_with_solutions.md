@@ -1060,7 +1060,11 @@ S[2,3] = 42
 print(S)
 ```
 #### 86. Consider a set of p matrices with shape (n,n) and a set of p vectors with shape (n,1). How to compute the sum of of the p matrix products at once? (result has shape (n,1)) (★★★)
-`hint: np.tensordot`
+`hint: np.tensordot
+
+np.tensordot(M, V, axes=[[0, 2], [0, 1]]) pairs axis 0 of M with axis 0 of V and axis 2 of M with axis 1 of V, then sums over both pairs.
+It works when axis 0 of M and V have the same length p, and axis 2 of M equals axis 1 of V.
+Smallest case: M = [eye(2), eye(2)] and V = [[[1],[2]],[[3],[4]]] give [[4],[6]] with shape (2, 1).`
 
 ```python
 # Author: Stefan van der Walt
@@ -1076,6 +1080,16 @@ print(S)
 # V is (p,n,1)
 # Thus, summing over the paired axes 0 and 0 (of M and V independently),
 # and 2 and 1, to remain with a (n,1) vector.
+
+# Smallest case: p = 2, n = 2, two 2x2 identity matrices
+M2 = np.array([np.eye(2), np.eye(2)])      # shape (2, 2, 2)
+V2 = np.array([[[1], [2]], [[3], [4]]])    # shape (2, 2, 1)
+S2 = np.tensordot(M2, V2, axes=[[0, 2], [0, 1]])
+print(S2)                                  # [[4.] [6.]], shape (2, 1)
+
+# Precondition: axis 0 of M2 and V2 have the same length p, and axis 2 of M2
+# equals axis 1 of V2. Here eye(2) @ V2[p] = V2[p], so the sum over p is
+# [[1],[2]] + [[3],[4]] = [[4],[6]].
 ```
 #### 87. Consider a 16x16 array, how to get the block-sum (block size is 4x4)? (★★★)
 `hint: np.add.reduceat, from numpy.lib.stride_tricks import sliding_window_view (np>=1.20.0)`

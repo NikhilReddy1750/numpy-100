@@ -1076,6 +1076,16 @@ print(S)
 # V is (p,n,1)
 # Thus, summing over the paired axes 0 and 0 (of M and V independently),
 # and 2 and 1, to remain with a (n,1) vector.
+
+# Smallest case: p = 2, n = 2, two 2x2 identity matrices
+M2 = np.array([np.eye(2), np.eye(2)])      # shape (2, 2, 2)
+V2 = np.array([[[1], [2]], [[3], [4]]])    # shape (2, 2, 1)
+S2 = np.tensordot(M2, V2, axes=[[0, 2], [0, 1]])
+print(S2)                                  # [[4.] [6.]], shape (2, 1)
+
+# Precondition: axis 0 of M2 and V2 have the same length p, and axis 2 of M2
+# equals axis 1 of V2. Here eye(2) @ V2[p] = V2[p], so the sum over p is
+# [[1],[2]] + [[3],[4]] = [[4],[6]].
 ```
 #### 87. Consider a 16x16 array, how to get the block-sum (block size is 4x4)? (★★★)
 
