@@ -305,6 +305,22 @@ _ = np.seterr(**defaults)
 # Equivalently with a context manager
 with np.errstate(all="ignore"):
     np.arange(3) / 0
+
+# Compare on the same input: np.seterr changes the global policy until you
+# restore it by hand, np.errstate restores it by itself on leaving the block.
+policy = np.geterr()
+with np.errstate(all="ignore"):
+    inside = np.geterr()          # divide, over, under, invalid are all "ignore"
+    W = np.arange(3) / 0          # [nan, inf, inf]: 0/0 is nan, 1/0 and 2/0 are inf
+after = np.geterr()               # equals policy: restored automatically
+
+# The policy is restored even when an exception is raised inside the block
+try:
+    with np.errstate(all="ignore"):
+        raise ValueError("boom")
+except ValueError:
+    pass
+after_exception = np.geterr()     # still equals policy
 ```
 #### 32. Is the following expressions true? (★☆☆)
 ```python

@@ -1,0 +1,25 @@
+R44-T003 verification: NumPy exercise 31 (np.seterr vs np.errstate)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a31
+
+Inputs: np.ones(1) / 0 and np.arange(3) / 0
+
+Check                      expected              actual
+Z = np.ones(1) / 0         [inf]                 [inf]
+W = np.arange(3) / 0       [nan, inf, inf]       [nan, inf, inf]
+policy after seterr undo   {'divide': 'warn', 'over': 'warn', 'under': 'ignore', 'invalid': 'warn'}
+                           actual {'divide': 'warn', 'over': 'warn', 'under': 'ignore', 'invalid': 'warn'}
+inside errstate            all ignore            {'divide': 'ignore', 'over': 'ignore', 'under': 'ignore', 'invalid': 'ignore'}
+after errstate block       equals policy         {'divide': 'warn', 'over': 'warn', 'under': 'ignore', 'invalid': 'warn'}
+after an exception         equals policy         {'divide': 'warn', 'over': 'warn', 'under': 'ignore', 'invalid': 'warn'}
+
+Why: 0/0 has no value (nan), 1/0 and 2/0 overflow to inf. np.seterr
+changes the global policy until you restore it by hand with
+np.seterr(**defaults). np.errstate changes it only inside the with
+block and restores it on exit, even when an exception is raised.
+
+Mutants:
+mutant 'np.seterr policy never restored (forgot the restore line)': rejected by verify()
+mutant 'seterr instead of errstate in the exception test (no automatic restore)': rejected by verify()
+mutant 'wrong value: divide by 1 instead of 0': rejected by verify()

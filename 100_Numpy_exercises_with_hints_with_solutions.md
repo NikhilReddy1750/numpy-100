@@ -292,7 +292,11 @@ Z2 = np.random.randint(0,10,10)
 print(np.intersect1d(Z1,Z2))
 ```
 #### 31. How to ignore all numpy warnings (not recommended)? (★☆☆)
-`hint: np.seterr, np.errstate`
+`hint: np.seterr, np.errstate
+
+np.seterr(all="ignore") changes the global policy until you restore it by hand with np.seterr(**defaults).
+np.errstate(all="ignore") changes it only inside the with block and restores it on exit, even if an exception is raised.
+Same input, same result: np.ones(1) / 0 is [inf] and np.arange(3) / 0 is [nan, inf, inf] (0/0 has no value, so it is nan).`
 
 ```python
 # Suicide mode on
@@ -305,6 +309,22 @@ _ = np.seterr(**defaults)
 # Equivalently with a context manager
 with np.errstate(all="ignore"):
     np.arange(3) / 0
+
+# Compare on the same input: np.seterr changes the global policy until you
+# restore it by hand, np.errstate restores it by itself on leaving the block.
+policy = np.geterr()
+with np.errstate(all="ignore"):
+    inside = np.geterr()          # divide, over, under, invalid are all "ignore"
+    W = np.arange(3) / 0          # [nan, inf, inf]: 0/0 is nan, 1/0 and 2/0 are inf
+after = np.geterr()               # equals policy: restored automatically
+
+# The policy is restored even when an exception is raised inside the block
+try:
+    with np.errstate(all="ignore"):
+        raise ValueError("boom")
+except ValueError:
+    pass
+after_exception = np.geterr()     # still equals policy
 ```
 #### 32. Is the following expressions true? (★☆☆)
 ```python
