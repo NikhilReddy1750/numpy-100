@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/Users/nikhil/numpy-100/work/R44-T010/check.py", line 114, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikhil/numpy-100/work/R44-T010/check.py", line 81, in main
+    verify(Z)  # an AssertionError here ends the script with a non-zero code
+    ~~~~~~^^^
+  File "/Users/nikhil/numpy-100/work/R44-T010/check.py", line 56, in verify
+    np.testing.assert_allclose(Z.sum(), 3.0, rtol=0, atol=TOL)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=1e-12
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 6.
+Max relative difference among violations: 2.
+ ACTUAL: array(9.)
+ DESIRED: array(3.)
+exit code: 1

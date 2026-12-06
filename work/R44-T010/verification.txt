@@ -1,16 +1,24 @@
-Python: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
-NumPy: 2.5.5
+R44-T010 verification: NumPy exercise 11 (3x3 identity matrix)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a11
 
-Correct Z:
-[[1. 0. 0.]
- [0. 1. 0.]
- [0. 0. 1.]]
-Sum: 3.0
+Input (the a11 code, run in a subprocess):
+Z = np.eye(3)
+print(Z)
 
-Mutant Z:
-[[1. 1. 1.]
- [1. 1. 1.]
- [1. 1. 1.]]
-Sum: 9.0
+# The diagonal is [1. 1. 1.] and the sum is 3.0.
+# np.ones((3, 3)) is not an identity matrix: its sum is 9.0 instead of 3.0,
+# and its off-diagonal elements are 1 instead of 0.
 
-Explanation: np.ones((3,3)) has sum 9 instead of 3, and its off-diagonal elements are 1.
+Check            expected      actual
+shape            (3, 3)        (3, 3)
+diagonal         [1. 1. 1.]    [1. 1. 1.]
+sum              3.0           3.0
+max |off-diag|   0.0           0.0
+
+Mutant (np.eye(3) replaced by np.ones((3, 3))) is rejected:
+mutant sum       9.0 (expected 3.0)
+mutant off-diag  1.0 (expected 0.0)
+np.ones((3, 3)) has sum 9 instead of 3, and its off-diagonal
+elements are 1 instead of 0, so it is not an identity matrix.

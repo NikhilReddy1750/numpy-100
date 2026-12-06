@@ -92,7 +92,9 @@ print(nz)
 Z = np.eye(3)
 print(Z)
 
-# Explanation: np.ones((3,3)) is NOT an identity matrix. It has a sum of 9 instead of 3, and all its off-diagonal elements are 1. The identity matrix must have exactly 3 ones on the diagonal and zeros everywhere else.
+# The diagonal is [1. 1. 1.] and the sum is 3.0.
+# np.ones((3, 3)) is not an identity matrix: its sum is 9.0 instead of 3.0,
+# and its off-diagonal elements are 1 instead of 0.
 ```
 #### 12. Create a 3x3x3 array with random values (★☆☆)
 

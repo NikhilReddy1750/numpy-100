@@ -88,13 +88,17 @@ print(nz)
 #### 11. Create a 3x3 identity matrix (★☆☆)
 `hint: np.eye
 
-np.eye(3) creates an identity matrix with 1s on the diagonal and 0s elsewhere.`
+np.eye(3) builds the 3x3 identity matrix: ones on the diagonal, zeros elsewhere.
+Check it: the diagonal is [1, 1, 1] and the sum is 3.
+A common wrong answer, np.ones((3, 3)), has sum 9 and every off-diagonal element is 1.`
 
 ```python
 Z = np.eye(3)
 print(Z)
 
-# Explanation: np.ones((3,3)) is NOT an identity matrix. It has a sum of 9 instead of 3, and all its off-diagonal elements are 1. The identity matrix must have exactly 3 ones on the diagonal and zeros everywhere else.
+# The diagonal is [1. 1. 1.] and the sum is 3.0.
+# np.ones((3, 3)) is not an identity matrix: its sum is 9.0 instead of 3.0,
+# and its off-diagonal elements are 1 instead of 0.
 ```
 #### 12. Create a 3x3x3 array with random values (★☆☆)
 `hint: np.random.random`
