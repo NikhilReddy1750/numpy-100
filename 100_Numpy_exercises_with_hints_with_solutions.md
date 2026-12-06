@@ -86,11 +86,7 @@ nz = np.nonzero([1,2,0,0,4,0])
 print(nz)
 ```
 #### 11. Create a 3x3 identity matrix (★☆☆)
-`hint: np.eye
-
-np.eye(3) builds the 3x3 identity matrix: ones on the diagonal, zeros elsewhere.
-Check it: the diagonal is [1, 1, 1] and the sum is 3.
-A common wrong answer, np.ones((3, 3)), has sum 9 and every off-diagonal element is 1.`
+`hint: np.eye`
 
 ```python
 Z = np.eye(3)
