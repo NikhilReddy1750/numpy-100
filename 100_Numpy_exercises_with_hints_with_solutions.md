@@ -292,11 +292,7 @@ Z2 = np.random.randint(0,10,10)
 print(np.intersect1d(Z1,Z2))
 ```
 #### 31. How to ignore all numpy warnings (not recommended)? (★☆☆)
-`hint: np.seterr, np.errstate
-
-np.seterr(all="ignore") changes the global policy until you restore it by hand with np.seterr(**defaults).
-np.errstate(all="ignore") changes it only inside the with block and restores it on exit, even if an exception is raised.
-Same input, same result: np.ones(1) / 0 is [inf] and np.arange(3) / 0 is [nan, inf, inf] (0/0 has no value, so it is nan).`
+`hint: np.seterr, np.errstate`
 
 ```python
 # Suicide mode on
