@@ -1060,11 +1060,7 @@ S[2,3] = 42
 print(S)
 ```
 #### 86. Consider a set of p matrices with shape (n,n) and a set of p vectors with shape (n,1). How to compute the sum of of the p matrix products at once? (result has shape (n,1)) (★★★)
-`hint: np.tensordot
-
-np.tensordot(M, V, axes=[[0, 2], [0, 1]]) pairs axis 0 of M with axis 0 of V and axis 2 of M with axis 1 of V, then sums over both pairs.
-It works when axis 0 of M and V have the same length p, and axis 2 of M equals axis 1 of V.
-Smallest case: M = [eye(2), eye(2)] and V = [[[1],[2]],[[3],[4]]] give [[4],[6]] with shape (2, 1).`
+`hint: np.tensordot`
 
 ```python
 # Author: Stefan van der Walt
