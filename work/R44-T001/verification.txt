@@ -1,0 +1,17 @@
+R44-T001 verification: NumPy exercise 44 (Cartesian to polar)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a44
+
+Input (the random Z line in a44 is replaced by this fixed Z):
+Z = np.array([[3, 4], [0, 1], [-1, 0]], dtype=float)
+
+Check   expected                                     actual
+R       [5.0, 1.0, 1.0]                  [5.0, 1.0, 1.0]
+T       [0.9272952180016122, 1.5707963267948966, 3.141592653589793]  [0.9272952180016122, 1.5707963267948966, 3.141592653589793]
+
+Why: (3,4) -> R = sqrt(9+16) = 5, T = arctan2(4,3) = 0.9273;
+(0,1) -> R = 1, T = pi/2; (-1,0) -> R = 1, T = pi.
+
+Mutant (arctan2(Y,X) replaced by arctan2(X,Y) in the extracted a44 text):
+mutant T = [0.6435011087932844, 0.0, -1.5707963267948966] (rejected)

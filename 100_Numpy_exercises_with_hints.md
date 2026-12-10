@@ -130,7 +130,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 43. Make an array immutable (read-only) (★★☆)
 `hint: flags.writeable`
 #### 44. Consider a random 10x2 matrix representing cartesian coordinates, convert them to polar coordinates (★★☆)
-`hint: np.sqrt, np.arctan2`
+`hint: np.sqrt, np.arctan2 (e.g. the point (3,4) gives R=5 and T=atan2(4,3))`
 #### 45. Create random vector of size 10 and replace the maximum value by 0 (★★☆)
 `hint: argmax`
 #### 46. Create a structured array with `x` and `y` coordinates covering the [0,1]x[0,1] area (★★☆)

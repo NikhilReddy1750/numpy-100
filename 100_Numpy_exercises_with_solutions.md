@@ -426,6 +426,7 @@ Z[0] = 1
 
 
 ```python
+# e.g. the point (3,4) gives R = 5 and T = atan2(4,3) ~ 0.927
 Z = np.random.random((10,2))
 X,Y = Z[:,0], Z[:,1]
 R = np.sqrt(X**2+Y**2)
