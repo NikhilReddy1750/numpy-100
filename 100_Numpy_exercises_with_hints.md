@@ -63,7 +63,7 @@ np.nan in set([np.nan])
 #### 21. Create a checkerboard 8x8 matrix using the tile function (★☆☆)
 `hint: np.tile`
 #### 22. Normalize a 5x5 random matrix (★☆☆)
-`hint: (x -mean)/std`
+`hint: (x -mean)/std, np.random.default_rng(seed), the std of a constant array is 0`
 #### 23. Create a custom dtype that describes a color as four unsigned bytes (RGBA) (★☆☆)
 `hint: np.dtype`
 #### 24. Multiply a 5x3 matrix by a 3x2 matrix (real matrix product) (★☆☆)

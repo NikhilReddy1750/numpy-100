@@ -188,9 +188,26 @@ print(Z)
 
 
 ```python
-Z = np.random.random((5,5))
+# A seeded local generator: the example prints the same matrix on every run and
+# leaves NumPy's global random state untouched (np.random.random would use it).
+rng = np.random.default_rng(0)
+Z = rng.random((5,5))
 Z = (Z - np.mean (Z)) / (np.std (Z))
 print(Z)
+
+# Concrete input: [[1,2],[3,4]] has mean 2.5 and std sqrt(1.25) ~ 1.118,
+# so it becomes [[-1.342, -0.447], [0.447, 1.342]]: mean 0 and std 1.
+# Policy for a constant array: its std is 0, so (Z - mean) / std would be 0/0 = nan.
+# We return zeros instead (every element equals the mean).
+def normalize(Z):
+    Z = np.asarray(Z, dtype=float)
+    std = np.std(Z)
+    if std == 0:
+        return np.zeros_like(Z)
+    return (Z - np.mean(Z)) / std
+
+print(normalize([[1, 2], [3, 4]]))
+print(normalize(np.full((2, 2), 7)))
 ```
 #### 23. Create a custom dtype that describes a color as four unsigned bytes (RGBA) (★☆☆)
 

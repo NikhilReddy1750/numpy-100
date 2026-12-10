@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/nikhil/numpy-100/work/R44-T005/check.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikhil/numpy-100/work/R44-T005/check.py", line 182, in main
+    res = evaluate(code)  # an AssertionError here ends the script non-zero
+  File "/Users/nikhil/numpy-100/work/R44-T005/check.py", line 171, in evaluate
+    verify(first)
+    ~~~~~~^^^^^^^
+  File "/Users/nikhil/numpy-100/work/R44-T005/check.py", line 141, in verify
+    np.testing.assert_equal(r["global_state_unchanged"], True)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 461, in assert_equal
+    raise AssertionError(msg)
+AssertionError: 
+Items are not equal:
+ ACTUAL: False
+ DESIRED: True
+exit code: 1

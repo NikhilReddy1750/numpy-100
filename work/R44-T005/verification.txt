@@ -1,0 +1,35 @@
+R44-T005 verification: NumPy exercise 22 (normalize a matrix)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a22
+
+Hidden state removed: a22 uses a seeded local generator
+(rng = np.random.default_rng(0)), so it prints the same matrix on every run
+and never touches NumPy's global random state.
+global random state unchanged: expected True, actual True
+two separate runs give identical matrices: True (asserted)
+5x5 matrix: mean expected 0, actual 1.088e-16; std expected 1, actual 1.0
+
+Input [[1,2],[3,4]]: mean 2.5, std sqrt(1.25) = 1.118034
+expected [[-1.3416407864998738, -0.4472135954999579], [0.4472135954999579, 1.3416407864998738]]
+actual   [[-1.3416407864998738, -0.4472135954999579], [0.4472135954999579, 1.3416407864998738]]
+mean/std of the result: [0.0, 1.0]
+
+Constant-array policy: std is 0, so 0/0 would be nan; a22 returns zeros.
+  3x3 of sevens: input [[7, 7, 7], [7, 7, 7], [7, 7, 7]] -> [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+  four zeros: input [0.0, 0.0, 0.0, 0.0] -> [0.0, 0.0, 0.0, 0.0]
+  single negative: input [[-2.5]] -> [[0.0]]
+  five ones: input [1, 1, 1, 1, 1] -> [0.0, 0.0, 0.0, 0.0, 0.0]
+
+Bounded variations (shape kept, mean 0, std 1):
+  shifted: shape [4], mean 0.000e+00, std 1.0
+  negatives: shape [3], mean 0.000e+00, std 0.9999999999999999
+  scaled 2x2: shape [2, 2], mean 0.000e+00, std 1.0
+  tall column: shape [4, 1], mean 0.000e+00, std 1.0
+  long vector: shape [20], mean 0.000e+00, std 1.0
+
+Mutants:
+mutant 'unseeded generator (not reproducible)': rejected by the assertions
+mutant 'global np.random.random (the original hidden state)': rejected by the assertions
+mutant 'constant-array policy removed (0/0 gives nan)': the example crashed (caught)
+mutant 'forgot to divide by the standard deviation': rejected by the assertions
