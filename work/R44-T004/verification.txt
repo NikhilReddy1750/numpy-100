@@ -1,0 +1,33 @@
+R44-T004 verification: NumPy exercise 63 (NamedArray)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a63
+
+Invariant: __array_finalize__ copies the name from the source array, so a
+view, slice, copy, reshape or ufunc result of a NamedArray is a NamedArray
+with the same name. Plain conversions (np.array, np.asarray) lose it.
+
+Input: Z = NamedArray(np.arange(10), 'range_10')
+Operation        expected name   actual name   actual type
+Z[2:5]           range_10      range_10      NamedArray
+Z[::2]           range_10      range_10      NamedArray
+Z.copy()         range_10      range_10      NamedArray
+Z.reshape(2,5)   range_10      range_10      NamedArray
+Z + 1            range_10      range_10      NamedArray
+np.array(Z)      None            None      ndarray
+np.asarray(Z)    None            None      ndarray
+plain.view(NamedArray).name: expected 'no name', actual 'no name'
+shares memory with Z: slice True, copy False
+rename slice -> Z.name stays 'range_10', slice is 'renamed'
+
+Variations (name must survive obj[1:] and obj.copy()):
+  name='a': slice NamedArray/'a', copy NamedArray/'a'
+  name='zeros': slice NamedArray/'zeros', copy NamedArray/'zeros'
+  name='matrix': slice NamedArray/'matrix', copy NamedArray/'matrix'
+  name='': slice NamedArray/'', copy NamedArray/''
+  name='seven': slice NamedArray/'seven', copy NamedArray/'seven'
+
+Mutants:
+mutant '__array_finalize__ never copies the name': rejected (slice name = None, fixture name = 'range_10')
+mutant '__array_finalize__ always resets the name to the default': rejected (slice name = 'no name', fixture name = 'range_10')
+mutant 'constructor ignores the name argument': rejected (slice name = 'no name', fixture name = 'no name')

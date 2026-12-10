@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/Users/nikhil/numpy-100/work/R44-T004/check.py", line 243, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikhil/numpy-100/work/R44-T004/check.py", line 182, in main
+    verify(res)  # an AssertionError here ends the script with a non-zero code
+    ~~~~~~^^^^^
+  File "/Users/nikhil/numpy-100/work/R44-T004/check.py", line 141, in verify
+    np.testing.assert_equal(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        r["ops"],
+        ^^^^^^^^^
+    ...<6 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 368, in assert_equal
+    assert_equal(actual[k], desired[k], f'key={k!r}\n{err_msg}',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 verbose)
+                 ^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 368, in assert_equal
+    assert_equal(actual[k], desired[k], f'key={k!r}\n{err_msg}',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 verbose)
+                 ^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 413, in assert_equal
+    raise AssertionError(msg)
+AssertionError: 
+Items are not equal:
+key='name'
+key='slice'
+
+ ACTUAL: None
+ DESIRED: 'range_10'
+exit code: 1

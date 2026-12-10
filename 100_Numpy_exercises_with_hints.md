@@ -173,7 +173,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 62. Considering two arrays with shape (1,3) and (3,1), how to compute their sum using an iterator? (★★☆)
 `hint: np.nditer`
 #### 63. Create an array class that has a name attribute (★★☆)
-`hint: class method`
+`hint: np.ndarray subclass, class method, __array_finalize__`
 #### 64. Consider a given vector, how to add 1 to each element indexed by a second vector (be careful with repeated indices)? (★★★)
 `hint: np.bincount | np.add.at`
 #### 65. How to accumulate elements of a vector (X) to an array (F) based on an index list (I)? (★★★)

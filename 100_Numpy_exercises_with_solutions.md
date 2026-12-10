@@ -669,6 +669,13 @@ class NamedArray(np.ndarray):
 
 Z = NamedArray(np.arange(10), "range_10")
 print (Z.name)
+
+# Invariant: __array_finalize__ copies the name from the source array, so every view,
+# slice, copy, reshape or ufunc result of a NamedArray is again a NamedArray with the same name.
+# Example: for Z above, Z[2:5].name, Z.copy().name and (Z + 1).name are all "range_10".
+# The name belongs to each object: renaming a slice does not rename Z.
+# Boundary: np.array(Z) and np.asarray(Z) return a plain ndarray, which has no name,
+# and np.arange(3).view(NamedArray).name is the default "no name".
 ```
 #### 64. Consider a given vector, how to add 1 to each element indexed by a second vector (be careful with repeated indices)? (★★★)
 
