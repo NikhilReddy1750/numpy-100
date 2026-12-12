@@ -560,6 +560,16 @@ for index, value in np.ndenumerate(Z):
     print(index, value)
 for index in np.ndindex(Z.shape):
     print(index, Z[index])
+
+# np.ndenumerate yields (index, value) pairs: index is a tuple with one entry per axis.
+# np.ndindex(Z.shape) yields only the index tuples, and Z[index] looks the value up.
+# Both visit the elements in row-major (C) order: the last axis changes fastest.
+# For [[10,20],[30,40]] the pairs are ((0,0),10), ((0,1),20), ((1,0),30), ((1,1),40):
+A = np.array([[10, 20], [30, 40]])
+pairs = [(index, int(value)) for index, value in np.ndenumerate(A)]
+print(pairs)  # [((0, 0), 10), ((0, 1), 20), ((1, 0), 30), ((1, 1), 40)]
+same = [(index, int(A[index])) for index in np.ndindex(A.shape)]
+print(same == pairs)  # True: both loops give the same pairs
 ```
 #### 56. Generate a generic 2D Gaussian-like array (★★☆)
 

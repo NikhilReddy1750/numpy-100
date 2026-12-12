@@ -157,7 +157,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 ```
 `hint: np.genfromtxt`
 #### 55. What is the equivalent of enumerate for numpy arrays? (★★☆)
-`hint: np.ndenumerate, np.ndindex`
+`hint: np.ndenumerate, np.ndindex (both visit the elements in row-major order)`
 #### 56. Generate a generic 2D Gaussian-like array (★★☆)
 `hint: np.meshgrid, np.exp`
 #### 57. How to randomly place p elements in a 2D array? (★★☆)

@@ -1,0 +1,26 @@
+R44-T006 verification: NumPy exercise 55 (ndenumerate / ndindex)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a55
+
+Input: A = np.array([[10, 20], [30, 40]])
+np.ndenumerate yields (index, value) pairs in row-major (C) order;
+np.ndindex(A.shape) yields the index tuples and A[index] gives the value.
+expected pairs   [[[0, 0], 10], [[0, 1], 20], [[1, 0], 30], [[1, 1], 40]]
+actual ndenumerate [[[0, 0], 10], [[0, 1], 20], [[1, 0], 30], [[1, 1], 40]]
+actual ndindex     [[[0, 0], 10], [[0, 1], 20], [[1, 0], 30], [[1, 1], 40]]
+same pairs from both loops: expected True, actual True
+
+Order follows the logical indices: ndenumerate(A.T) with A.T = [[10,30],[20,40]]
+expected [[[0, 0], 10], [[0, 1], 30], [[1, 0], 20], [[1, 1], 40]]
+actual   [[[0, 0], 10], [[0, 1], 30], [[1, 0], 20], [[1, 1], 40]]
+np.ndindex(2, 1, 2): expected [[0, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 1]]
+                     actual   [[0, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 1]]
+empty array: ndenumerate -> [], ndindex(0, 3) -> [] (expected [] and [])
+lines printed by a55: 20 (expected 20)
+
+Mutants:
+mutant 'enumerates the transposed array (column-major order)': rejected by the assertions
+mutant 'looks the value up with the reversed index': rejected by the assertions
+mutant 'wrong value in the documented example': rejected by the assertions
+mutant 'second loop prints the wrong value': rejected by the assertions

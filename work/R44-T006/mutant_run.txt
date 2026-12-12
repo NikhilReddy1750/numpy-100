@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/Users/nikhil/numpy-100/work/R44-T006/check.py", line 186, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikhil/numpy-100/work/R44-T006/check.py", line 138, in main
+    verify(res)  # an AssertionError here ends the script with a non-zero code
+    ~~~~~~^^^^^
+  File "/Users/nikhil/numpy-100/work/R44-T006/check.py", line 117, in verify
+    np.testing.assert_equal(r["printed"], EXPECTED_PRINTED)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 374, in assert_equal
+    assert_equal(actual[k], desired[k], f'item={k!r}\n{err_msg}',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 verbose)
+                 ^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 461, in assert_equal
+    raise AssertionError(msg)
+AssertionError: 
+Items are not equal:
+item=18
+
+ ACTUAL: '[((0, 0), 10), ((0, 1), 30), ((1, 0), 20), ((1, 1), 40)]'
+ DESIRED: '[((0, 0), 10), ((0, 1), 20), ((1, 0), 30), ((1, 1), 40)]'
+exit code: 1
