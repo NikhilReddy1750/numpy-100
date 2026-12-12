@@ -223,7 +223,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 87. Consider a 16x16 array, how to get the block-sum (block size is 4x4)? (★★★)
 `hint: np.add.reduceat, from numpy.lib.stride_tricks import sliding_window_view (np>=1.20.0)`
 #### 88. How to implement the Game of Life using numpy arrays? (★★★)
-`No hints provided...`
+`hint: sum the 8 shifted neighbour slices of Z[1:-1,1:-1], then apply the birth and survive rules`
 #### 89. How to get the n largest values of an array (★★★)
 `hint: np.argsort | np.argpartition`
 #### 90. Given an arbitrary number of vectors, build the cartesian product (every combination of every item) (★★★)

@@ -1,0 +1,30 @@
+R44-T007 verification: NumPy exercise 88 (Game of Life)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a88
+
+Input: 5x5 board, horizontal blinker B[2, 1:4] = 1
+N (neighbours of the interior cells)  expected [[2, 3, 2], [1, 2, 1], [2, 3, 2]]
+                                      actual   [[2, 3, 2], [1, 2, 1], [2, 3, 2]]
+birth   expected [[False, True, False], [False, False, False], [False, True, False]]
+        actual   [[False, True, False], [False, False, False], [False, True, False]]
+survive expected [[False, False, False], [False, True, False], [False, False, False]]
+        actual   [[False, False, False], [False, True, False], [False, False, False]]
+next board expected [[0, 0, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 0, 0]]
+           actual   [[0, 0, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 0, 0]]
+
+iterate changes its argument in place: expected True, actual True
+2x2 block (still life) unchanged: expected [[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]], actual [[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]]
+lone cell dies: actual [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+3x3 all alive (8 neighbours) dies: actual [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+top row alive: the old border row is cleared and (1,1), (1,2), (1,3) are born
+  expected [[0, 0, 0, 0, 0], [0, 1, 1, 1, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+  actual   [[0, 0, 0, 0, 0], [0, 1, 1, 1, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+original 50x50 run: shape [50, 50], values [0, 1], border sum 0 (expected 0)
+
+Mutants:
+mutant 'neighbour count misses one shifted slice': rejected by the assertions
+mutant 'birth rule uses 2 neighbours instead of 3': rejected by the assertions
+mutant 'survive rule drops the 3-neighbour case': rejected by the assertions
+mutant 'board is not cleared before the new cells are set': rejected by the assertions
+mutant 'wrong starting board in the derivation (two live cells)': rejected by the assertions

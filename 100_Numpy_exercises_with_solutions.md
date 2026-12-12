@@ -1123,6 +1123,24 @@ def iterate(Z):
 Z = np.random.randint(0,2,(50,50))
 for i in range(100): Z = iterate(Z)
 print(Z)
+
+# Step by step on a small board: a horizontal "blinker" (three live cells in the middle row)
+B = np.zeros((5, 5), dtype=int)
+B[2, 1:4] = 1
+# N counts the 8 neighbours of every interior cell with 8 shifted slices of the board
+N = (B[0:-2,0:-2] + B[0:-2,1:-1] + B[0:-2,2:] +
+     B[1:-1,0:-2]                  + B[1:-1,2:] +
+     B[2:  ,0:-2] + B[2:  ,1:-1] + B[2:  ,2:])
+print(N.tolist())  # [[2, 3, 2], [1, 2, 1], [2, 3, 2]]
+# birth: dead cells with exactly 3 neighbours; survive: live cells with 2 or 3 neighbours
+birth = (N==3) & (B[1:-1,1:-1]==0)
+survive = ((N==2) | (N==3)) & (B[1:-1,1:-1]==1)
+print(birth.tolist())    # True at (0,1) and (2,1) of the interior
+print(survive.tolist())  # True only at (1,1)
+# iterate changes its argument in place and clears the outer ring, so pass a copy
+step = iterate(B.copy())
+print(step.tolist())     # the blinker is now vertical (column 2)
+print(np.array_equal(iterate(step.copy()), B))  # True: it flips back after two steps
 ```
 #### 89. How to get the n largest values of an array (★★★)
 
