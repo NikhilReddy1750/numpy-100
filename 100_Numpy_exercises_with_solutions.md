@@ -824,6 +824,22 @@ print(G)
 C = np.bincount([1,1,2,3,4,4,6])
 A = np.repeat(np.arange(len(C)), C)
 print(A)
+
+# Resource behaviour: np.repeat builds a brand-new array with C.sum() elements, not len(C).
+# Here C = [0, 2, 1, 1, 2, 0, 1] has 7 entries and sums to 7, so A has 7 elements and uses
+# 7 * A.itemsize bytes. A is a copy: it shares no memory with C.
+size = int(C.sum())
+print(size, A.size == size, A.nbytes == size * A.itemsize, np.shares_memory(A, C))  # 7 True True False
+# The cost follows the counts: np.full(1000, 100) has only 1000 entries but gives 100000
+# elements (800000 bytes with 8-byte integers); one count of 10**9 would ask for about 8 GB.
+big = np.repeat(np.arange(1000), np.full(1000, 100))
+print(big.size, big.nbytes == 100000 * big.itemsize)  # 100000 True
+# Round trip: np.bincount(A) == C holds, except when C ends with zeros. np.bincount only
+# counts up to max(A), so the result is shorter; pass minlength=len(C) to keep the length.
+C2 = np.array([1, 0])
+A2 = np.repeat(np.arange(len(C2)), C2)
+print(A2.tolist(), np.bincount(A2).tolist(), np.bincount(A2, minlength=len(C2)).tolist())  # [0] [1] [1, 0]
+print(np.array_equal(np.bincount(A, minlength=len(C)), C))  # True
 ```
 #### 75. How to compute averages using a sliding window over an array? (★★★)
 

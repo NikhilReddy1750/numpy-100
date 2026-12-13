@@ -1,0 +1,30 @@
+R44-T009 verification: NumPy exercise 74 (np.repeat from a bincount)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a74
+
+Input: C = np.bincount([1,1,2,3,4,4,6]) = [0, 2, 1, 1, 2, 0, 1]
+A = np.repeat(np.arange(len(C)), C): value i is repeated C[i] times.
+expected A = [1, 1, 2, 3, 4, 4, 6], actual A = [1, 1, 2, 3, 4, 4, 6]
+
+Resource behaviour: the output has C.sum() elements, not len(C); nbytes is
+size * itemsize; A is a new array that shares no memory with C.
+case                                              expected size  actual size  nbytes ok  shares memory  bincount(A)==C  with minlength
+the original C                                                7            7       True          False            True            True
+single bin                                                    3            3       True          False            True            True
+leading zeros                                                 4            4       True          False            True            True
+trailing zero                                                 1            1       True          False           False            True
+empty C                                                       0            0       True          False            True            True
+zero in the middle                                            4            4       True          False            True            True
+1000 bins of 100 (size grows with the counts)            100000       100000       True          False            True            True
+
+Boundary: if C ends with zeros (C = [1, 0]) np.bincount(A) is [1], shorter than C;
+np.bincount(A, minlength=len(C)) gives [1, 0] and the round trip holds.
+Scale: np.full(1000, 100) has 1000 entries but gives 100000 elements; a count of
+10**9 would need about 8 GB with 8-byte integers.
+
+Mutants:
+mutant 'np.repeat arguments swapped': rejected by the assertions
+mutant 'values shifted by one': rejected by the assertions
+mutant 'size taken from len(C) instead of C.sum()': rejected by the assertions
+mutant 'round trip claimed to work without minlength': rejected by the assertions

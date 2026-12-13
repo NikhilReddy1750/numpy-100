@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 212, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 161, in main
+    results = evaluate(code)  # an AssertionError here ends the script non-zero
+  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 148, in evaluate
+    verify_case(case, r)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 130, in verify_case
+    np.testing.assert_equal(r["A"], expected_a)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 374, in assert_equal
+    assert_equal(actual[k], desired[k], f'item={k!r}\n{err_msg}',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 verbose)
+                 ^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 461, in assert_equal
+    raise AssertionError(msg)
+AssertionError: 
+Items are not equal:
+item=0
+
+ ACTUAL: 2
+ DESIRED: 1
+exit code: 1
