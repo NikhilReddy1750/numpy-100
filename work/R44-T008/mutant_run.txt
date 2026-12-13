@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/Users/nikhil/numpy-100/work/R44-T008/check.py", line 208, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nikhil/numpy-100/work/R44-T008/check.py", line 157, in main
+    verify(res)  # an AssertionError here ends the script with a non-zero code
+    ~~~~~~^^^^^
+  File "/Users/nikhil/numpy-100/work/R44-T008/check.py", line 124, in verify
+    np.testing.assert_equal(r["printed"][-1:], ["True 1j False"])
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 374, in assert_equal
+    assert_equal(actual[k], desired[k], f'item={k!r}\n{err_msg}',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 verbose)
+                 ^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 461, in assert_equal
+    raise AssertionError(msg)
+AssertionError: 
+Items are not equal:
+item=0
+
+ ACTUAL: 'False 1j True'
+ DESIRED: 'True 1j False'
+exit code: 1

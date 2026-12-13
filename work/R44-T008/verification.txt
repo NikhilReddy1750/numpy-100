@@ -1,0 +1,22 @@
+R44-T008 verification: NumPy exercise 32 (np.sqrt vs np.emath.sqrt)
+Python: 3.14.7
+NumPy:  2.5.5
+Source: exercises100.ktx, block a32
+
+Input: -1 (a negative real number)
+np.sqrt(-1): expected nan (float64) with a RuntimeWarning; actual is_nan=True, dtype=float64, warnings=['RuntimeWarning']
+stderr of the run: <string>:2: RuntimeWarning: invalid value encountered in sqrt
+np.emath.sqrt(-1): expected 1j (complex128), no warning; actual [0.0, 1.0] dtype=complex128, warnings=0
+np.sqrt(-1) == np.emath.sqrt(-1): expected False, actual False (nan == nan is False)
+with np.errstate(invalid='raise'): expected FloatingPointError, actual FloatingPointError
+
+Limits:
+np.sqrt([-1.0, 4.0])       expected [nan, 2.0] float64, actual [None, 2.0] float64
+np.emath.sqrt([-1.0, 4.0]) expected [1j, (2+0j)] complex128, actual [[0.0, 1.0], [2.0, 0.0]] complex128
+np.sqrt(-1 + 0j)           expected 1j, actual [0.0, 1.0]
+np.emath.sqrt(4)           expected 2.0 float64, actual [2.0, 'float64']
+
+Mutants:
+mutant 'np.sqrt used where np.emath.sqrt belongs': rejected by the assertions
+mutant 'complex input hides the failure': rejected by the assertions
+mutant 'the printed comparison claims True': rejected by the assertions

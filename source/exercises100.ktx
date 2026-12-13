@@ -392,10 +392,25 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 ```
 
 < h32
-hint: imaginary number
+hint: imaginary number, np.sqrt returns nan for a negative real, np.emath.sqrt returns a complex result
 
 < a32
 np.sqrt(-1) == np.emath.sqrt(-1)
+
+# The answer is False. The failure is on the left: np.sqrt keeps the real dtype, so the
+# square root of a negative real number is outside its domain. It does not raise an error:
+# it returns nan and emits "RuntimeWarning: invalid value encountered in sqrt".
+# np.emath.sqrt promotes negative input to complex and returns 1j. nan == 1j is False
+# (and nan == nan is False too), so the comparison is False.
+real_result = np.sqrt(-1)           # nan, with a RuntimeWarning (shown on stderr)
+complex_result = np.emath.sqrt(-1)  # 1j (complex128)
+print(np.isnan(real_result), complex(complex_result), real_result == complex_result)  # True 1j False
+# Workarounds and limits:
+# - np.sqrt(-1 + 0j) is 1j: a complex input stays complex, so no promotion is needed.
+# - np.errstate(invalid="raise") turns the silent nan into a FloatingPointError.
+# - np.sqrt(np.array([-1.0, 4.0])) is [nan, 2.0]: only the negative entry fails, dtype float64.
+# - np.emath.sqrt(np.array([-1.0, 4.0])) is [1j, (2+0j)]: the whole array becomes complex128.
+# - np.emath.sqrt(4) is 2.0: a non-negative input stays real.
 
 < q33
 How to get the dates of yesterday, today and tomorrow? (★☆☆)
