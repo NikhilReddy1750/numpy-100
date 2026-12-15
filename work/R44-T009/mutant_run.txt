@@ -1,13 +1,13 @@
 Traceback (most recent call last):
-  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 212, in <module>
+  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 234, in <module>
     main()
     ~~~~^^
-  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 161, in main
+  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 181, in main
     results = evaluate(code)  # an AssertionError here ends the script non-zero
-  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 148, in evaluate
+  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 168, in evaluate
     verify_case(case, r)
     ~~~~~~~~~~~^^^^^^^^^
-  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 130, in verify_case
+  File "/Users/nikhil/numpy-100/work/R44-T009/check.py", line 141, in verify_case
     np.testing.assert_equal(r["A"], expected_a)
     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
   File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 374, in assert_equal

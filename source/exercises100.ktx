@@ -1049,6 +1049,11 @@ A2 = np.repeat(np.arange(len(C2)), C2)
 print(A2.tolist(), np.bincount(A2).tolist(), np.bincount(A2, minlength=len(C2)).tolist())  # [0] [1] [1, 0]
 print(np.array_equal(np.bincount(A, minlength=len(C)), C))  # True
 
+# Example from the task: C = [2, 0, 3] means two 0s, no 1s and three 2s, so A has 5 elements.
+C3 = np.array([2, 0, 3])
+A3 = np.repeat(np.arange(len(C3)), C3)
+print(A3.tolist(), A3.size, np.bincount(A3, minlength=3).tolist())  # [0, 0, 2, 2, 2] 5 [2, 0, 3]
+
 < q75
 How to compute averages using a sliding window over an array? (★★★)
 

@@ -29,6 +29,7 @@ ORIG_C_LINE = "C = np.bincount([1,1,2,3,4,4,6])"
 # (label, expression for C, expected A or None, expected size, np.bincount(A) == C ?)
 CASES = [
     ("the original C", None, [1, 1, 2, 3, 4, 4, 6], 7, True),
+    ("the example from issue #9 (C = [2, 0, 3])", "[2, 0, 3]", [0, 0, 2, 2, 2], 5, True),
     ("single bin", "[3]", [0, 0, 0], 3, True),
     ("leading zeros", "[0, 0, 4]", [2, 2, 2, 2], 4, True),
     ("trailing zero", "[1, 0]", [0], 1, False),
@@ -36,13 +37,14 @@ CASES = [
     ("zero in the middle", "[2, 0, 2]", [0, 0, 2, 2], 4, True),
     ("1000 bins of 100 (size grows with the counts)", "np.full(1000, 100)", None, 100000, True),
 ]
-# The five lines a74 prints for the original C:
+# The six lines a74 prints for the original C:
 EXPECTED_BASE_PRINTED = [
     "[1 1 2 3 4 4 6]",
     "7 True True False",
     "100000 True",
     "[0] [1] [1, 0]",
     "True",
+    "[0, 0, 2, 2, 2] 5 [2, 0, 3]",
 ]
 
 PROBE = '''
@@ -55,6 +57,10 @@ res = {
     "roundtrip_minlength": bool(np.array_equal(np.bincount(A, minlength=len(C)), C)),
     "plain_equals_C": bool(np.array_equal(np.bincount(A), C)),
     "same_dtype": bool(A.dtype == np.arange(len(C)).dtype),
+    "bincount_minlength": np.bincount(A, minlength=len(C)).tolist() if A.size <= 50 else None,
+    "A3": A3.tolist(),
+    "A3_size": int(A3.size),
+    "A3_bincount": np.bincount(A3, minlength=3).tolist(),
     "sorted": bool(np.all(A[:-1] <= A[1:])),
 }
 print("@@R@@" + json.dumps(res))
@@ -80,6 +86,11 @@ MUTANTS = [
         "round trip claimed to work without minlength",
         "np.bincount(A2, minlength=len(C2)).tolist()",
         "np.bincount(A2).tolist()",
+    ),
+    (
+        "wrong counts in the issue example (C = [2, 1, 3])",
+        "C3 = np.array([2, 0, 3])",
+        "C3 = np.array([2, 1, 3])",
     ),
 ]
 
@@ -128,6 +139,15 @@ def verify_case(case, r):
     np.testing.assert_equal(r["A_size"], size)           # size is C.sum(), not len(C)
     if expected_a is not None:
         np.testing.assert_equal(r["A"], expected_a)
+    if expr == "[2, 0, 3]":
+        # The example named by the task: C = [2, 0, 3]
+        np.testing.assert_equal(r["A"], [0, 0, 2, 2, 2])
+        np.testing.assert_equal(r["A_size"], 5)
+        np.testing.assert_equal(r["bincount_minlength"], [2, 0, 3])
+    # The same example as written inside a74
+    np.testing.assert_equal(r["A3"], [0, 0, 2, 2, 2])
+    np.testing.assert_equal(r["A3_size"], 5)
+    np.testing.assert_equal(r["A3_bincount"], [2, 0, 3])
     np.testing.assert_equal(r["nbytes_ok"], True)         # nbytes == size * itemsize
     np.testing.assert_equal(r["shares_memory"], False)    # A is a new array
     np.testing.assert_equal(r["same_dtype"], True)
@@ -185,6 +205,8 @@ def main():
         "Input: C = np.bincount([1,1,2,3,4,4,6]) = [0, 2, 1, 1, 2, 0, 1]",
         "A = np.repeat(np.arange(len(C)), C): value i is repeated C[i] times.",
         f"expected A = {CASES[0][2]}, actual A = {results[0]['A']}",
+        "Issue example C = [2, 0, 3]: expected A = [0, 0, 2, 2, 2], A.size 5, bincount(A, minlength=3) = [2, 0, 3]",
+        f"  actual A = {results[1]['A']}, A.size {results[1]['A_size']}, bincount(A, minlength=3) = {results[1]['bincount_minlength']}",
         "",
         "Resource behaviour: the output has C.sum() elements, not len(C); nbytes is",
         "size * itemsize; A is a new array that shares no memory with C.",
